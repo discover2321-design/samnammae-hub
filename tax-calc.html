@@ -106,16 +106,6 @@
   .rate-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px; font-size:12.5px; color:#5d6675; }
   select{ font-family:inherit; font-size:14px; padding:8px 10px; border-radius:10px; border:1.5px solid #ddd5c6; background:#fff; color:var(--navy); font-weight:700; }
 
-  .locked{
-    margin-top:16px; border:1.5px dashed #cdbfa4; background:linear-gradient(180deg,#fdfaf3,#f7f1e4);
-    border-radius:var(--r); padding:18px; position:relative; overflow:hidden;
-  }
-  .locked .lock{ font-size:11px; letter-spacing:.16em; color:var(--gold); font-weight:700; }
-  .locked h3{ margin:6px 0 6px; font-size:16px; color:var(--navy); }
-  .locked p{ margin:0; font-size:12.5px; color:#6a6f79; }
-  .locked .ghost{ margin-top:12px; display:grid; grid-template-columns:1fr 1fr; gap:8px; opacity:.45; }
-  .locked .ghost div{ background:#fff; border:1px solid #e6dfd1; border-radius:10px; height:34px; }
-
   .banner{
     margin-top:18px; background:var(--navy); color:#eef2f7; border-radius:var(--r);
     padding:18px; display:flex; gap:14px; align-items:center;
@@ -132,7 +122,7 @@
   footer a{ color:var(--navy); font-weight:700; text-decoration:none; border-bottom:1px solid rgba(176,134,60,.45); }
   .foot-links{ display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-bottom:8px; }
 
-  @media print{ .card,.locked,.banner{ break-inside:avoid; } }
+  @media print{ .card,.banner{ break-inside:avoid; } }
 </style>
 </head>
 <body>
@@ -226,18 +216,12 @@
     </div>
   </section>
 
-  <section class="locked">
-    <div class="lock">🔒 완전판 수록</div>
-    <h3>맞벌이 의료비·부양가족 몰아주기</h3>
-    <p>남편·아내 총급여를 넣으면 각자의 3% 문턱을 비교해, 의료비를 어느 쪽으로 몰아주는 게 유리한지 알려 주는 계산기입니다. 자녀 공제 배치와 함께 봐야 답이 나옵니다.</p>
-    <div class="ghost"><div></div><div></div></div>
-  </section>
-
   <div class="banner">
     <div class="txt">
-      <strong>맞벌이 의료비·부양가족 몰아주기 심화 시뮬레이션은<br><b>12월 16일 정식 완전판 가이드</b>에 수록됩니다.</strong>
-      <p>20쪽 완전판에는 다자녀 배치표, 숨은 공제 5가지, 5인 가구 시뮬레이션이 함께 들어갑니다.</p>
+      <strong>12월 16일, <b>22쪽 완전판</b>이 크몽에서 열립니다.</strong>
+      <p>얼리버드 특가는 오픈 당일 블로그·유튜브 커뮤니티에서 가장 먼저 공개됩니다. 놓치지 않으려면 블로그 이웃 추가와 유튜브 알림 설정을 미리 해 두세요.</p>
     </div>
+    <a href="https://blog.naver.com/discover07">알림 받기</a>
   </div>
 
   <p class="note-box">
@@ -253,7 +237,7 @@
 
 <footer>
   © 2026 삼남매아빠 · 월급·절세·생활비 방어 실전기<br>
-  <span style="font-size:11px">이 계산기는 참고용이며 세무 상담을 대체하지 않습니다.</span>
+  <span style="font-size:11px">2026년 12월 현행 세법 기준 작성 · 본 가이드는 일반 정보 제공 목적이며 개별 세무·법률 상담을 대신하지 않습니다.</span>
 </footer>
 
 <script>
