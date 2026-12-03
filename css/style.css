@@ -236,6 +236,8 @@ h1 {
   border-left:3px solid var(--accent);
   border-radius:0.6rem;
   text-align:left;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
 }
 .pw-note strong {
   display:block;
