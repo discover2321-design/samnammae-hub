@@ -191,8 +191,12 @@ h1 {
   letter-spacing:0.04em;
   padding:0.2rem 0.5rem;
   border-radius:999px;
-  background:var(--accent);
+  background:#8f6524; /* 라이트: 대비 5.6:1 (기존 #b8802f는 3.4:1) */
   color:#fff;
+}
+:root.theme-dark .badge { background:#d6a65c; color:#1a1206; }
+@media (prefers-color-scheme:dark) {
+  :root.theme-auto .badge { background:#d6a65c; color:#1a1206; }
 }
 .button--cta {
   background:linear-gradient(135deg,#1c2231 0%,#2b2317 100%);
