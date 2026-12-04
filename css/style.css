@@ -198,6 +198,8 @@ h1 {
 @media (prefers-color-scheme:dark) {
   :root.theme-auto .badge { background:#d6a65c; color:#1a1206; }
 }
+/* 어두운 카드 위에서는 금색 배지 + 진한 글자로 시인성 유지 */
+.button--cta .badge, .button--game .badge { background:var(--accent); color:#1a1206; }
 .button--cta {
   background:linear-gradient(135deg,#1c2231 0%,#2b2317 100%);
   color:#fdfaf4;
