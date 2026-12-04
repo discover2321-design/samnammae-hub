@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# 구매자 전용 심화 시뮬레이터(noindex 페이지)는 수집 대상에서 제외
+Disallow: /pro-sim-2612.html
+
+Sitemap: https://discover2321-design.github.io/samnammae-hub/sitemap.xml
