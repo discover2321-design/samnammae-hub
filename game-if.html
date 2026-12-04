@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>만약에, 그날 · 삼국시대 운명의 갈림길 | 삼남매아빠의 이야기창고</title>
+<meta name="description" content="살수대첩부터 기벌포까지, 삼국시대 여섯 번의 갈림길에서 그대의 선택은? 정통 사료와 '만약에, 그날'을 함께 읽는 1분 역사 전략 게임.">
+<meta name="theme-color" content="#14100e">
+<meta property="og:title" content="만약에, 그날 · 삼국시대 운명의 갈림길">
+<meta property="og:description" content="여섯 번의 갈림길, 그대는 역사를 따를 것인가, 다른 길을 열 것인가.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="images/avatar.png">
+<style>
+  :root{
+    --bg:#100c0a;
+    --ink:#f5ead8;
+    --ink-soft:#cdbda5;
+    --gold:#e0b062;
+    --gold-deep:#b8802f;
+    --card:rgba(255,245,229,.055);
+    --line:rgba(224,176,98,.26);
+    --line-soft:rgba(245,234,216,.12);
+    --ok:#7fc4a1;
+    --warn:#e08a6a;
+    --shadow:0 18px 40px rgba(0,0,0,.45);
+    --r:18px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(900px 520px at 50% -8%, #402c1e 0%, rgba(64,44,30,0) 62%),
+      radial-gradient(600px 420px at 92% 8%, rgba(120,72,32,.35) 0%, rgba(120,72,32,0) 70%),
+      linear-gradient(180deg,#171110 0%, #100c0a 46%, #0b0807 100%);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,system-ui,sans-serif;
+    font-size:16px;line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;overflow-wrap:anywhere;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px),
+      radial-gradient(circle at 50% 50%, rgba(255,255,255,.03), transparent 70%);
+    opacity:.55;
+  }
+  .wrap{position:relative;z-index:1;width:100%;max-width:620px;margin:0 auto;padding:14px 18px calc(28px + env(safe-area-inset-bottom))}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0 14px}
+  .back{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--line-soft);border-radius:999px;color:var(--ink-soft);text-decoration:none;font-size:.8125rem;font-weight:600}
+  .back:hover{border-color:var(--line);color:var(--ink)}
+  .brand{font-size:.75rem;letter-spacing:.04em;color:rgba(205,189,165,.62)}
+  .screen{animation:fade .38s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  [hidden]{display:none !important}
+
+  /* 인트로 */
+  .hero{text-align:center;padding:18px 0 8px}
+  .kicker{display:inline-block;margin:0 0 14px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:.6875rem;letter-spacing:.16em;color:var(--gold);font-weight:700}
+  h1{margin:0 0 14px;font-size:clamp(1.85rem,8.4vw,2.5rem);line-height:1.24;font-weight:800;letter-spacing:-.02em;text-shadow:0 6px 26px rgba(0,0,0,.5)}
+  h1 span{display:block;margin-top:6px;font-size:.58em;letter-spacing:.02em;color:var(--gold);font-weight:700}
+  .lead{margin:0 auto 20px;max-width:26em;color:var(--ink-soft);font-size:.9375rem}
+  .round-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:0 0 22px}
+  .chip{padding:6px 11px;border:1px solid var(--line-soft);border-radius:999px;font-size:.75rem;color:var(--ink-soft);background:rgba(255,245,229,.03)}
+  .chip b{color:var(--gold);font-weight:700;margin-right:5px}
+
+  /* 버튼 */
+  .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:14px 18px;font-family:inherit;font-size:1.0625rem;font-weight:800;letter-spacing:-.01em;color:#231708;background:linear-gradient(180deg,#e9bd72,#cf9a44);border:0;border-bottom:3px solid #a4742c;border-radius:14px;cursor:pointer;transition:transform .12s ease, filter .18s ease;box-shadow:0 10px 24px rgba(207,154,68,.22)}
+  .btn:active{transform:translateY(2px);border-bottom-width:1px}
+  .btn:focus-visible{outline:2px solid #f2d7a4;outline-offset:3px}
+  .btn--ghost{color:var(--ink);background:rgba(255,245,229,.05);border:1px solid var(--line);border-bottom-width:1px;box-shadow:none;font-weight:700}
+  .btn--ghost:active{transform:translateY(1px)}
+  .btn-row{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+  .tiny{margin:14px 0 0;font-size:.75rem;color:rgba(205,189,165,.6);text-align:center;line-height:1.6}
+
+  /* 진행 */
+  .progress{height:5px;border-radius:999px;background:rgba(245,234,216,.1);overflow:hidden;margin:6px 0 14px}
+  .progress__bar{height:100%;width:16.6%;border-radius:999px;background:linear-gradient(90deg,#b8802f,#e9bd72);transition:width .4s cubic-bezier(.4,0,.2,1)}
+  .meta{display:flex;align-items:center;justify-content:space-between;font-size:.75rem;letter-spacing:.06em;color:var(--gold);font-weight:700;margin-bottom:6px}
+  .meta span:last-child{color:var(--ink-soft);font-weight:600;letter-spacing:.02em}
+  h2{margin:0 0 12px;font-size:clamp(1.35rem,6.6vw,1.7rem);font-weight:800;line-height:1.3;letter-spacing:-.02em}
+  .scene{margin:0 0 18px;padding:16px 16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line-soft);color:#e8dcc8;font-size:.9375rem;line-height:1.75}
+  .scene em{font-style:normal;color:var(--gold);font-weight:700}
+  .question{margin:0 0 12px;font-size:.875rem;font-weight:700;color:var(--gold);letter-spacing:-.01em}
+
+  /* 선택지 */
+  .choices{display:flex;flex-direction:column;gap:11px}
+  .choice{display:flex;align-items:flex-start;gap:12px;width:100%;min-height:62px;padding:15px 16px;text-align:left;font-family:inherit;font-size:.9688rem;font-weight:600;line-height:1.55;color:var(--ink);background:linear-gradient(180deg,rgba(255,245,229,.075),rgba(255,245,229,.035));border:1px solid var(--line-soft);border-radius:14px;cursor:pointer;transition:transform .12s ease,border-color .18s ease,background .18s ease}
+  .choice:hover{border-color:var(--line);background:linear-gradient(180deg,rgba(255,245,229,.11),rgba(255,245,229,.05))}
+  .choice:active{transform:scale(.985)}
+  .choice:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .choice__key{flex:0 0 auto;display:grid;place-items:center;width:26px;height:26px;margin-top:1px;border-radius:8px;background:rgba(224,176,98,.16);border:1px solid rgba(224,176,98,.36);color:var(--gold);font-size:.8125rem;font-weight:800}
+  .choice--picked{border-color:var(--gold);background:rgba(224,176,98,.16)}
+  .choice__mark{margin-left:auto;flex:0 0 auto;font-size:.75rem;color:var(--gold);font-weight:800;align-self:center}
+
+  /* 결과 패널 */
+  .reveal{animation:fade .3s ease both}
+  .pick{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding:12px 14px;border-radius:12px;background:rgba(224,176,98,.1);border:1px solid var(--line)}
+  .pick p{margin:0;font-size:.9063rem;font-weight:700;line-height:1.5}
+  .pick__tag{flex:0 0 auto;padding:4px 9px;border-radius:999px;font-size:.6875rem;font-weight:800;letter-spacing:.02em;background:var(--gold);color:#231708}
+  .pick__tag.is-alt{background:rgba(245,234,216,.18);color:var(--ink)}
+  .pick__tag.is-risk{background:rgba(224,138,106,.24);color:#ffd9cb}
+  .panel{margin-bottom:11px;padding:15px 16px;border-radius:var(--r)}
+  .panel h3{margin:0 0 8px;font-size:.75rem;letter-spacing:.12em;font-weight:800}
+  .panel p{margin:0;font-size:.9063rem;line-height:1.78}
+  .panel--whatif{background:linear-gradient(180deg,rgba(224,176,98,.09),rgba(224,176,98,.03));border:1px dashed rgba(224,176,98,.42)}
+  .panel--whatif h3{color:var(--gold)}
+  .panel--whatif p{color:#efe2cc}
+  .panel--fact{background:rgba(255,245,229,.045);border:1px solid var(--line-soft);border-left:3px solid var(--ok)}
+  .panel--fact h3{color:var(--ok)}
+  .panel--fact p{color:#e3d9c8}
+  .source{margin-top:9px !important;font-size:.75rem !important;color:rgba(205,189,165,.72) !important;line-height:1.55 !important}
+  .gain{display:inline-flex;align-items:center;gap:6px;margin-top:2px;padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:800;background:rgba(127,196,161,.16);color:#a8e0c4;border:1px solid rgba(127,196,161,.32)}
+  .gain.is-zero{background:rgba(224,138,106,.16);color:#ffcbb8;border-color:rgba(224,138,106,.3)}
+
+  /* 결과 화면 */
+  .result{text-align:center;padding-top:8px}
+  .grade{position:relative;display:grid;place-items:center;width:132px;height:132px;margin:6px auto 16px;border-radius:50%;background:radial-gradient(circle at 50% 35%, rgba(224,176,98,.28), rgba(224,176,98,.05) 70%);border:1px solid rgba(224,176,98,.45);box-shadow:0 0 44px rgba(224,176,98,.22)}
+  .grade::after{content:"";position:absolute;inset:9px;border-radius:50%;border:1px dashed rgba(224,176,98,.42)}
+  .grade b{font-size:3.4rem;line-height:1;font-weight:900;color:var(--gold);letter-spacing:-.04em;text-shadow:0 6px 20px rgba(224,176,98,.4)}
+  .grade small{display:block;margin-top:4px;font-size:.6875rem;letter-spacing:.2em;color:rgba(205,189,165,.8);font-weight:700}
+  .result h2{margin:0 0 4px}
+  .result .title-line{display:inline-block;margin:0 0 10px;padding:6px 14px;border-radius:999px;background:rgba(224,176,98,.14);border:1px solid var(--line);font-size:.9063rem;font-weight:800;color:var(--gold)}
+  .comment{margin:0 auto 16px;max-width:24em;font-size:.875rem;color:var(--ink-soft);line-height:1.7}
+  .stats{display:flex;gap:8px;margin:0 0 16px}
+  .stat{flex:1;padding:13px 8px;border-radius:14px;background:var(--card);border:1px solid var(--line-soft)}
+  .stat b{display:block;font-size:1.3rem;font-weight:900;color:var(--ink);line-height:1.2}
+  .stat span{font-size:.6875rem;color:rgba(205,189,165,.7);letter-spacing:.04em}
+  .summary{margin:0 0 6px;padding:6px 0 0;list-style:none;text-align:left;border-top:1px solid var(--line-soft)}
+  .summary li{display:flex;gap:9px;padding:10px 2px;border-bottom:1px solid rgba(245,234,216,.07);font-size:.8438rem;line-height:1.5;color:#e2d7c5}
+  .summary li i{flex:0 0 auto;font-style:normal;font-size:.75rem;font-weight:800;color:var(--gold);min-width:2.4em}
+  .summary li span{color:rgba(205,189,165,.85)}
+  .summary li b{font-weight:700;color:var(--ink)}
+  .summary li em{font-style:normal;display:block;font-size:.75rem;color:rgba(205,189,165,.62);margin-top:2px}
+  .tip{margin:14px 0 0;padding:13px 15px;border-left:3px solid var(--gold);border-radius:10px;background:rgba(255,245,229,.04);font-size:.8125rem;line-height:1.7;color:var(--ink-soft);text-align:left}
+  .tip strong{color:var(--gold)}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:40;padding:11px 18px;border-radius:999px;background:#e9bd72;color:#231708;font-size:.875rem;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+  .toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:560px){
+    .wrap{padding:22px 24px 40px}
+    .scene{padding:20px 22px}
+    .choice{font-size:1rem;padding:17px 18px}
+    .btn-row{flex-direction:row}
+    .btn-row .btn{flex:1}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="back" href="./index.html" aria-label="이야기창고로 돌아가기">← 이야기창고</a>
+    <span class="brand">삼남매아빠의 이야기창고</span>
+  </header>
+
+  <!-- 인트로 -->
+  <section id="screen-intro" class="screen">
+    <div class="hero">
+      <p class="kicker">역사 선택 시뮬레이션</p>
+      <h1>만약에, 그날<span>삼국시대 운명의 갈림길</span></h1>
+      <p class="lead">살수대첩부터 기벌포까지, 역사가 갈라진 여섯 번의 순간.<br>그대라면 그날 어떤 길을 골랐을까요?</p>
+      <div class="round-strip">
+        <span class="chip"><b>612</b>살수</span>
+        <span class="chip"><b>645</b>안시성</span>
+        <span class="chip"><b>647</b>비담의 난</span>
+        <span class="chip"><b>660</b>황산벌</span>
+        <span class="chip"><b>675</b>매소성</span>
+        <span class="chip"><b>676</b>기벌포</span>
+      </div>
+      <button id="btn-start" class="btn" type="button">운명의 갈림길로 들어가기</button>
+      <p class="tiny">정통 사료를 바탕으로 만들었습니다 · 플레이 1분 · 서버·로그인 없음</p>
+    </div>
+  </section>
+
+  <!-- 플레이 -->
+  <section id="screen-play" class="screen" hidden>
+    <div class="progress" role="progressbar" aria-label="진행도" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1">
+      <div class="progress__bar" id="progress-bar"></div>
+    </div>
+    <div class="meta"><span id="round-no">1 / 6</span><span id="round-era">612년 · 살수</span></div>
+    <h2 id="round-title">살수대첩</h2>
+    <p class="scene" id="round-scene"></p>
+    <p class="question" id="round-question"></p>
+    <div class="choices" id="choices" role="group" aria-label="선택지"></div>
+
+    <div class="reveal" id="reveal" hidden>
+      <div class="pick">
+        <span class="pick__tag" id="pick-tag">역사의 길</span>
+        <p id="pick-label"></p>
+      </div>
+      <div class="panel panel--whatif">
+        <h3>만약에, 그날</h3>
+        <p id="whatif-text"></p>
+      </div>
+      <div class="panel panel--fact">
+        <h3>정통 사료</h3>
+        <p id="fact-text"></p>
+        <p class="source" id="fact-source"></p>
+        <p><span class="gain" id="gain"></span></p>
+      </div>
+      <button id="btn-next" class="btn" type="button">다음 갈림길 →</button>
+    </div>
+  </section>
+
+  <!-- 결과 -->
+  <section id="screen-result" class="screen result" hidden>
+    <div class="grade"><b id="grade-letter">S</b><small id="grade-label">GRADE</small></div>
+    <h2 id="result-title">지략의 김유신</h2>
+    <p class="title-line" id="result-sub">한 수 앞을 읽는 전략가</p>
+    <p class="comment" id="result-comment"></p>
+    <div class="stats">
+      <div class="stat"><b id="stat-score">12</b><span>전략 점수</span></div>
+      <div class="stat"><b id="stat-fact">6/6</b><span>사료를 따른 선택</span></div>
+      <div class="stat"><b id="stat-grade">S</b><span>등급</span></div>
+    </div>
+    <ul class="summary" id="summary"></ul>
+    <p class="tip" id="result-tip"></p>
+    <div class="btn-row">
+      <button id="btn-copy" class="btn" type="button">결과 복사하기</button>
+      <button id="btn-retry" class="btn btn--ghost" type="button">다시하기</button>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn--ghost" href="./index.html" style="text-decoration:none">이야기창고로 돌아가기</a>
+    </div>
+    <p class="tiny">정통 사료: 『삼국사기』 · 한국민족문화대백과사전</p>
+  </section>
+
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite">복사했어요</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var ROUNDS = [
+    {
+      no:1, era:"612년 · 살수", title:"살수대첩", year:"612",
+      scene:"수 양제가 113만이라 불린 대군을 끌고 왔습니다. 그중 우중문·우문술의 9군 <em>30만 5천</em>이 평양을 향해 내려옵니다. 요동의 성들은 버티고 있지만, 적의 수는 우리의 몇 배입니다.",
+      question:"고구려를 지휘하는 을지문덕, 그대라면?",
+      choices:[
+        { label:"성을 굳게 닫고 버틴다. 적이 지치면 물러가리라", kind:"alt", points:1,
+          whatif:"성을 지키는 동안 수군은 요동성 앞에서 발이 묶였습니다. 다만 30만의 군량이 마르기 전에 우리 성 하나가 먼저 무너지면, 그 뒤를 막을 길은 없었습니다." },
+        { label:"거짓 항복으로 적을 깊이 끌어들인 뒤, 강을 건널 때 뒤를 친다", kind:"fact", points:2,
+          whatif:"적장 우중문은 '이기고도 만족할 줄 알라'는 시를 받고도 물러서지 못합니다. 양식이 바닥난 수군은 스스로 걸어 들어온 셈이었습니다." },
+        { label:"평양성 앞에서 정면 결전으로 맞선다", kind:"risk", points:0,
+          whatif:"한 번의 결전으로 30만을 상대하는 길은 그날의 고구려에게 너무 컸습니다. 성을 잃으면 나라의 심장도 함께 잃습니다." }
+      ],
+      fact:"612년 7월 24일, 수군이 살수(지금의 청천강)를 반쯤 건넜을 때 고구려군이 후군을 덮쳤습니다. 우둔위장군 신세웅이 전사하고 여러 부대가 무너졌으며, 하루 낮밤에 압록강까지 450리를 달아났습니다. 요하를 건널 때 30만 5천이던 9군은 요동성으로 돌아올 때 <em>2,700명</em>만 남았습니다.",
+      source:"『삼국사기』 고구려본기 영양왕 23년(612) · 한국민족문화대백과사전"
+    },
+    {
+      no:2, era:"645년 · 안시성", title:"안시성 싸움", year:"645",
+      scene:"당 태종이 직접 군사를 이끌고 왔습니다. 구원군 15만은 주필산에서 무너져 항복했고, 안시성은 <em>홀로</em> 남았습니다. 당군은 성 동남쪽에 60일 동안 흙산을 쌓아 성벽을 무너뜨렸습니다.",
+      question:"안시성 성주, 그대라면?",
+      choices:[
+        { label:"성을 버리고 산으로 물러나 게릴라전으로 괴롭힌다", kind:"alt", points:1,
+          whatif:"산으로 들어가면 목숨은 건질 수 있었습니다. 하지만 성을 내주는 순간 요동으로 통하는 길이 열리고, 그 뒤의 성들도 차례로 위험해집니다." },
+        { label:"무너진 성벽을 목책으로 막고, 성 밖 흙산까지 빼앗아 지킨다", kind:"fact", points:2,
+          whatif:"당군의 흙산이 성을 눌러 무너뜨렸을 때, 성민 수백 명이 성벽 틈으로 나가 그 흙산을 빼앗고 해자를 파서 지켰습니다. 당군은 사흘을 더 쌓아 올린 공을 한순간에 잃었습니다." },
+        { label:"항복하고 성문을 열어 백성을 살린다", kind:"risk", points:0,
+          whatif:"백성은 살았을지 모릅니다. 다만 당 태종은 함락하는 날 남자들을 모두 죽이겠다고 이미 공언해 두었고, 요동의 길은 그대로 당의 것이 되었을 것입니다." }
+      ],
+      fact:"성 안에서는 무너진 곳마다 목책을 세워 막았고, 흙산이 무너져 성을 눌렀을 때는 수백 명이 성벽 틈으로 나가 흙산을 빼앗고 해자를 파서 지켰습니다. 당군이 사흘을 더 공격해도 성은 열리지 않았습니다. 645년 9월 18일, 당 태종은 요동의 추위와 떨어진 군량을 견디지 못하고 군을 돌렸습니다.",
+      source:"『삼국사기』 고구려본기 보장왕 4년(645) · 『자치통감』 권198"
+    },
+    {
+      no:3, era:"647년 · 서라벌", title:"비담의 난", year:"647",
+      scene:"선덕여왕 16년 정월, 상대등 비담과 염종이 반란을 일으켰습니다. 명분은 <em>'여왕이 나라를 다스리니 어지럽다'</em>였습니다. 왕경이 흔들리고, 왕은 몸을 피했습니다.",
+      question:"신라의 장군 김유신, 그대라면?",
+      choices:[
+        { label:"곧바로 군사를 이끌고 왕경으로 진군해 반란군을 친다", kind:"fact", points:2,
+          whatif:"난은 오래 끌지 못합니다. 반란군의 명분은 컸지만, 왕경으로 들어오는 군사는 김유신의 것이었습니다. 열흘 남짓이면 판가름이 납니다." },
+        { label:"지방의 군사를 모아 때를 기다린다", kind:"alt", points:1,
+          whatif:"군사를 모으는 동안 왕경은 반란군의 손에 있었습니다. 기다림은 힘을 벌어 주지만, 그 사이 왕이 세상을 떠나면 명분도 함께 흔들립니다." },
+        { label:"반란군과 협상해 권력을 나눈다", kind:"risk", points:0,
+          whatif:"권력을 나누는 순간, 왕은 왕이 아니게 됩니다. 반란의 명분을 인정하는 셈이니 다음 반란은 더 쉽게 일어납니다." }
+      ],
+      fact:"김유신은 군사를 이끌고 왕경으로 들어가 반란군을 격파했고, 열흘 남짓 만에 난은 평정되었습니다. 비담 등 30여 명이 참수되었습니다. 다만 그 와중에 선덕여왕이 세상을 떠나고, 진덕여왕이 새로 즉위했습니다.",
+      source:"『삼국사기』 신라본기 선덕여왕 16년(647)"
+    },
+    {
+      no:4, era:"660년 · 황산벌", title:"황산벌 전투", year:"660",
+      scene:"나당연합군이 백제를 치러 왔습니다. 탄현을 넘은 신라군 <em>5만</em>이 황산벌에서 계백의 결사대 <em>5천</em>을 만났습니다. 계백은 처자를 죽이고 나왔고, 세 곳에 군영을 세웠습니다. 신라군은 네 번 싸워 네 번 물러났습니다.",
+      question:"신라군을 지휘하는 김유신, 그대라면?",
+      choices:[
+        { label:"황산벌을 우회해 사비성으로 곧장 간다", kind:"risk", points:0,
+          whatif:"등 뒤에 결사대를 남겨 두고 가는 길입니다. 사비성 앞에서 당군과 합류하기도 전에 보급선이 끊기면, 앞뒤에서 함께 갇힙니다." },
+        { label:"기세를 꺾기 위해 아끼지 않고 전력을 쏟아 총공격한다", kind:"fact", points:2,
+          whatif:"16세 화랑 관창이 적진에 뛰어들고, 반굴도 앞장서 싸우다 쓰러집니다. 그 죽음을 본 삼군이 북을 치며 밀어붙이자, 네 번 이기던 결사대가 무너집니다." },
+        { label:"병력을 아껴 물러났다가 당군과 합류한 뒤 다시 온다", kind:"alt", points:1,
+          whatif:"힘은 아낄 수 있습니다. 다만 시간을 벌어 주는 동안 사비성은 방비를 세우고, 당군과의 약속한 날짜는 어긋나게 됩니다." }
+      ],
+      fact:"16세 화랑 관창이 적진에 뛰어들어 죽고, 반굴도 앞장서 싸우다 쓰러졌습니다. 삼군이 분노해 북을 치며 밀어붙이자 백제의 결사대가 무너졌습니다. 계백은 전사하고 좌평 충상·상영 등 20여 명이 사로잡혔습니다. 사비성은 그해 7월 18일 함락되어 백제는 멸망했습니다.",
+      source:"『삼국사기』 신라본기 태종무열왕 7년(660) · 열전 계백·관창"
+    },
+    {
+      no:5, era:"675년 · 매소성", title:"매소성 전투", year:"675",
+      scene:"나당전쟁 6년째. 당의 이근행이 매소성에 대군을 주둔시키고, 설인귀의 함대가 서해로 군량을 실어 나릅니다. 우리 군은 칠중성에서 패했고, 임진강 선에서 밀리고 있습니다.",
+      question:"신라의 수뇌부, 그대라면?",
+      choices:[
+        { label:"임진강 방어선을 지키며 버틴다", kind:"alt", points:1,
+          whatif:"성을 지키며 버티는 동안 적의 군량은 계속 들어옵니다. 버티는 쪽이 먼저 지치는 싸움이 될 수 있습니다." },
+        { label:"적의 보급선인 함대를 먼저 끊고, 굶주린 매소성을 친다", kind:"fact", points:2,
+          whatif:"바다에서 군량이 끊기면 매소성의 대군은 숫자가 아니라 짐이 됩니다. 겨울이 오기 전에 보급을 다시 채울 길이 없다면, 그들은 말과 병기를 두고 물러날 수밖에 없습니다." },
+        { label:"매소성으로 정면 돌격해 결판을 낸다", kind:"risk", points:0,
+          whatif:"군량이 넉넉한 대군과 정면에서 부딪히는 길입니다. 이기더라도 잃는 것이 크고, 지면 임진강 선이 통째로 무너집니다." }
+      ],
+      fact:"675년 9월, 신라군은 한강 하류 천성에 상륙한 설인귀의 함대를 쳐부수고 말 1천 필을 노획했습니다. 같은 달 29일, 보급이 끊긴 매소성의 당군을 공격해 말 <em>3만 380필</em>과 그에 맞먹는 병기를 빼앗았습니다. 이근행의 군은 북쪽으로 퇴각했습니다.",
+      source:"『삼국사기』 신라본기 문무왕 15년(675) · 한국민족문화대백과사전"
+    },
+    {
+      no:6, era:"676년 · 기벌포", title:"기벌포 해전", year:"676",
+      scene:"매소성에서 밀린 당이 금강 하구 기벌포로 함대를 보냈습니다. 설인귀의 수군입니다. 첫 접전에서 신라 함대가 밀렸습니다. 이 바다가 뚫리면 서해의 길이 통째로 당의 것이 됩니다.",
+      question:"신라 수군을 이끄는 시득, 그대라면?",
+      choices:[
+        { label:"함선을 지키기 위해 후퇴해 다시 때를 기다린다", kind:"alt", points:1,
+          whatif:"함선은 지킬 수 있습니다. 다만 적에게 바다를 내주는 동안, 그 배들이 실은 것이 무엇인지에 따라 다음 싸움의 조건이 달라집니다." },
+        { label:"물러서지 않고 22번 싸우며 흩어진 적선을 추격해 소탕한다", kind:"fact", points:2,
+          whatif:"한 번의 대회전으로 끝내려 하지 않고, 밀리면 물러나고 유리하면 따라붙는 싸움을 반복합니다. 큰 배를 가진 쪽은 그런 싸움을 오래 견디지 못합니다." },
+        { label:"육군을 불러 해안에서 막는다", kind:"risk", points:0,
+          whatif:"해안에 병력을 세우는 사이, 배는 이미 강을 거슬러 올라갑니다. 바다에서 끝낼 싸움을 땅으로 끌고 오는 셈입니다." }
+      ],
+      fact:"시득은 크고 작은 22번의 싸움 끝에 당의 수군 <em>4천여 명</em>을 베고 승리했습니다. 이 싸움으로 신라 수군은 서해의 제해권을 쥐었고, 나당전쟁은 사실상 막을 내렸습니다. 676년, 신라는 삼국을 통일했습니다.",
+      source:"『삼국사기』 신라본기 문무왕 16년(676) · 한국민족문화대백과사전"
+    }
+  ];
+
+  var GRADES = {
+    S:{ min:11, letter:"S", title:"지략의 김유신", sub:"한 수 앞을 읽는 전략가",
+        comment:"갈림길마다 사료의 흐름을 놓치지 않았습니다. 적의 힘이 아니라 적의 약한 곳을 본 사람입니다.",
+        tip:"<strong>역사 읽기</strong> — 살수는 유인, 안시성은 지연, 매소성은 보급 차단. 세 번 모두 '정면에서 이기는' 대신 '이길 수밖에 없는 자리'를 만들었습니다." },
+    A:{ min:8, letter:"A", title:"불굴의 계백", sub:"끝까지 물러서지 않는 수비의 달인",
+        comment:"대부분 사료의 길을 짚었습니다. 한두 번의 다른 선택은 역사를 뒤집지는 못했지만, 그 판단도 충분히 현실적이었습니다.",
+        tip:"<strong>역사 읽기</strong> — 계백의 5천은 네 번 이기고도 나라를 구하지 못했습니다. 이긴 싸움과 이기는 전쟁은 다릅니다." },
+    B:{ min:5, letter:"B", title:"패기의 관창", sub:"젊은 패기로 길을 여는 사람",
+        comment:"용기는 충분합니다. 다만 몇 번은 적의 수를 세기 전에 뛰어들었습니다. 그런 패기가 통한 날도 있었지만, 그날은 운이 따라 준 것입니다.",
+        tip:"<strong>역사 읽기</strong> — 관창의 죽음이 삼군의 사기를 바꾼 것은 사실입니다. 하지만 사료가 기억하는 것은 죽음이 아니라, 그 죽음을 쓸모 있게 만든 지휘였습니다." },
+    C:{ min:0, letter:"C", title:"수련의 화랑", sub:"이제 첫 장을 넘긴 참",
+        comment:"역사는 생각보다 자주 '버티기'와 '먼저 끊기'로 갈렸습니다. 다시 도전하면 사료가 답을 알려 줄 것입니다.",
+        tip:"<strong>역사 읽기</strong> — 여섯 사건에는 공통점이 있습니다. 이긴 쪽은 대개 상대의 군량·보급·시간을 먼저 계산했습니다." }
+  };
+
+  var state = { idx:0, score:0, factCount:0, picks:[] };
+  var el = {};
+
+  function $(id){ return document.getElementById(id); }
+
+  function init(){
+    ["screen-intro","screen-play","screen-result","btn-start","progress-bar","round-no","round-era",
+     "round-title","round-scene","round-question","choices","reveal","pick-tag","pick-label",
+     "whatif-text","fact-text","fact-source","gain","btn-next","grade-letter","result-title",
+     "result-sub","result-comment","stat-score","stat-fact","stat-grade","summary","result-tip",
+     "btn-copy","btn-retry","toast"].forEach(function(id){ el[id] = $(id); });
+
+    el["btn-start"].addEventListener("click", startGame);
+    el["btn-next"].addEventListener("click", nextRound);
+    el["btn-retry"].addEventListener("click", startGame);
+    el["btn-copy"].addEventListener("click", copyResult);
+  }
+
+  function show(id){
+    ["screen-intro","screen-play","screen-result"].forEach(function(k){
+      el[k].hidden = (k !== id);
+    });
+    window.scrollTo({ top:0, behavior:"instant" in window ? "instant" : "auto" });
+  }
+
+  function startGame(){
+    state = { idx:0, score:0, factCount:0, picks:[] };
+    show("screen-play");
+    renderRound();
+  }
+
+  function renderRound(){
+    var r = ROUNDS[state.idx];
+    el["progress-bar"].style.width = (((state.idx + 1) / ROUNDS.length) * 100) + "%";
+    el["round-no"].textContent = (state.idx + 1) + " / " + ROUNDS.length;
+    el["round-era"].textContent = r.era;
+    el["round-title"].textContent = r.title;
+    el["round-scene"].innerHTML = r.scene;
+    el["round-question"].textContent = r.question;
+    el.reveal.hidden = true;
+    el.choices.hidden = false;
+    el.choices.innerHTML = "";
+
+    r.choices.forEach(function(ch, i){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "choice";
+      var key = document.createElement("span");
+      key.className = "choice__key";
+      key.textContent = String.fromCharCode(65 + i);
+      var tx = document.createElement("span");
+      tx.textContent = ch.label;
+      b.appendChild(key);
+      b.appendChild(tx);
+      b.addEventListener("click", function(){ choose(i, b); });
+      el.choices.appendChild(b);
+    });
+
+    var bar = document.querySelector(".progress");
+    if (bar) bar.setAttribute("aria-valuenow", String(state.idx + 1));
+  }
+
+  function choose(i, btn){
+    var r = ROUNDS[state.idx];
+    var ch = r.choices[i];
+
+    Array.prototype.forEach.call(el.choices.children, function(c){ c.disabled = true; });
+    btn.classList.add("choice--picked");
+    var mark = document.createElement("span");
+    mark.className = "choice__mark";
+    mark.textContent = (ch.kind === "fact") ? "역사의 길" : "다른 길";
+    btn.appendChild(mark);
+
+    state.score += ch.points;
+    if (ch.kind === "fact") state.factCount += 1;
+    state.picks.push({ no:r.no, title:r.title, label:ch.label, kind:ch.kind, points:ch.points });
+
+    el["pick-tag"].textContent = (ch.kind === "fact") ? "역사의 길" : (ch.kind === "risk" ? "위험한 길" : "다른 길");
+    el["pick-tag"].className = "pick__tag" + (ch.kind === "fact" ? "" : (ch.kind === "risk" ? " is-risk" : " is-alt"));
+    el["pick-label"].textContent = ch.label;
+    el["whatif-text"].textContent = ch.whatif;
+    el["fact-text"].innerHTML = r.fact;
+    el["fact-source"].textContent = "출처: " + r.source;
+
+    var gain = el.gain;
+    gain.textContent = (ch.points > 0 ? "+" + ch.points : "0") + " 전략 점수" + (ch.kind === "fact" ? " · 사료를 따랐습니다" : "");
+    gain.className = "gain" + (ch.points > 0 ? "" : " is-zero");
+
+    el["btn-next"].textContent = (state.idx === ROUNDS.length - 1) ? "결과 보기 →" : "다음 갈림길 →";
+
+    el.choices.hidden = true;
+    el.reveal.hidden = false;
+    el.reveal.scrollIntoView({ block:"start", behavior:"smooth" });
+  }
+
+  function nextRound(){
+    if (state.idx < ROUNDS.length - 1){
+      state.idx += 1;
+      renderRound();
+      window.scrollTo({ top:0, behavior:"smooth" });
+    } else {
+      renderResult();
+    }
+  }
+
+  function gradeOf(score){
+    if (score >= GRADES.S.min) return GRADES.S;
+    if (score >= GRADES.A.min) return GRADES.A;
+    if (score >= GRADES.B.min) return GRADES.B;
+    return GRADES.C;
+  }
+
+  function renderResult(){
+    var max = ROUNDS.length * 2;
+    var g = gradeOf(state.score);
+    el["grade-letter"].textContent = g.letter;
+    el["result-title"].textContent = g.title;
+    el["result-sub"].textContent = g.sub;
+    el["result-comment"].textContent = g.comment;
+    el["stat-score"].textContent = state.score + "";
+    el["stat-fact"].textContent = state.factCount + "/" + ROUNDS.length;
+    el["stat-grade"].textContent = g.letter;
+    el["result-tip"].innerHTML = g.tip;
+
+    el.summary.innerHTML = "";
+    state.picks.forEach(function(p){
+      var li = document.createElement("li");
+      var no = document.createElement("i");
+      no.textContent = p.no + ".";
+      var box = document.createElement("div");
+      var b = document.createElement("b");
+      b.textContent = p.title;
+      var sp = document.createElement("span");
+      sp.textContent = " — " + p.label;
+      var em = document.createElement("em");
+      em.textContent = (p.kind === "fact") ? "역사의 길 · +" + p.points : (p.kind === "risk" ? "위험한 길 · +0" : "다른 길 · +" + p.points);
+      box.appendChild(b); box.appendChild(sp); box.appendChild(em);
+      li.appendChild(no); li.appendChild(box);
+      el.summary.appendChild(li);
+    });
+
+    show("screen-result");
+  }
+
+  function buildShareText(){
+    var g = gradeOf(state.score);
+    var lines = [];
+    lines.push("「만약에, 그날 · 삼국시대 운명의 갈림길」");
+    lines.push("등급 " + g.letter + " · " + g.title + " (" + g.sub + ")");
+    lines.push("전략 점수 " + state.score + "점 / " + (ROUNDS.length * 2) + "점 · 사료를 따른 선택 " + state.factCount + "/" + ROUNDS.length);
+    lines.push("");
+    state.picks.forEach(function(p){
+      lines.push(p.no + ". " + p.title + " — " + p.label);
+    });
+    lines.push("");
+    lines.push("삼남매아빠의 이야기창고");
+    lines.push("https://discover2321-design.github.io/samnammae-hub/game-if.html");
+    return lines.join("\n");
+  }
+
+  function copyResult(){
+    var text = buildShareText();
+    var done = function(){ toast("결과를 복사했어요"); };
+    var fail = function(){ toast("복사가 막혔어요. 길게 눌러 복사해 주세요"); };
+
+    if (navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(done, function(){ legacyCopy(text, done, fail); });
+    } else {
+      legacyCopy(text, done, fail);
+    }
+  }
+
+  function legacyCopy(text, done, fail){
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (ok) done(); else fail();
+    } catch(e){ fail(); }
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    el.toast.textContent = msg;
+    el.toast.classList.add("is-on");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.toast.classList.remove("is-on"); }, 2200);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
