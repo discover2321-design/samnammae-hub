@@ -263,6 +263,160 @@ h1 {
 .button--game .button__sub { color:#d9c8ab; }
 .button--game::after { color:#d9c8ab; }
 
+/* AI 비서 초대 섹션 */
+.invite {
+  margin:0 0 var(--spacing-m) 0;
+  padding:0.9rem 0.9rem 1rem;
+  text-align:left;
+  background-image:linear-gradient(135deg,rgba(214,166,92,0.16),rgba(214,166,92,0.04));
+  border:1px solid var(--accent-soft);
+  border-radius:1rem;
+}
+.invite .section-title { margin:0 0 0.35rem; }
+.invite__lead {
+  margin:0 0 0.85rem;
+  font-size:0.8125rem;
+  line-height:1.55;
+  color:var(--muted);
+  text-align:center;
+  word-break:keep-all;
+}
+.invite__list {
+  display:flex;
+  flex-direction:column;
+  gap:0.6rem;
+}
+.invite__card {
+  padding:0.8rem 0.85rem;
+  background-color:var(--card);
+  border:1px solid var(--line);
+  border-radius:0.85rem;
+  box-shadow:var(--shadow);
+}
+.invite__top {
+  display:flex;
+  align-items:center;
+  gap:0.6rem;
+}
+.invite__name {
+  flex:1 1 auto;
+  min-width:0;
+  font-size:0.9375rem;
+  font-weight:700;
+  line-height:1.35;
+  color:var(--card-fg);
+  word-break:keep-all;
+}
+.invite__go {
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:2.25rem;
+  padding:0.45rem 0.8rem;
+  font-size:0.8125rem;
+  font-weight:700;
+  line-height:1;
+  color:#1a1206;
+  background-color:var(--accent);
+  background-image:none;
+  border:0;
+  border-radius:999px;
+  text-decoration:none;
+  cursor:pointer;
+}
+.invite__go:hover {
+  color:#1a1206;
+  text-decoration:none;
+  filter:brightness(1.08);
+}
+.invite__go:active { transform:translateY(1px); }
+.invite__desc {
+  margin:0.55rem 0 0;
+  font-size:0.8125rem;
+  line-height:1.55;
+  color:var(--muted);
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+.invite__code {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:0.45rem;
+  margin-top:0.6rem;
+}
+.invite__code-value {
+  font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size:0.9375rem;
+  font-weight:700;
+  letter-spacing:0.08em;
+  padding:0.25rem 0.55rem;
+  color:var(--fg);
+  background-color:var(--bg);
+  border:1px dashed var(--accent-soft);
+  border-radius:0.45rem;
+  user-select:all;
+  -webkit-user-select:all;
+}
+.invite__copy {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:auto;
+  min-height:0;
+  padding:0.32rem 0.65rem;
+  font-size:0.75rem;
+  font-weight:700;
+  line-height:1.2;
+  text-align:center;
+  color:var(--accent);
+  background-color:transparent;
+  border:1px solid var(--accent-soft);
+  border-radius:999px;
+  box-shadow:none;
+  cursor:pointer;
+}
+.invite__copy:hover {
+  color:var(--accent);
+  border-color:var(--accent);
+  background-color:rgba(214,166,92,0.12);
+  box-shadow:none;
+  transform:none;
+}
+.invite__note {
+  margin:0.7rem 0 0;
+  font-size:0.75rem;
+  line-height:1.55;
+  color:var(--muted);
+  word-break:keep-all;
+}
+.invite__toast {
+  position:fixed;
+  left:50%;
+  bottom:1.5rem;
+  z-index:50;
+  padding:0.6rem 1rem;
+  font-size:0.8125rem;
+  font-weight:700;
+  color:#fdfaf4;
+  background-color:#1c2231;
+  border-radius:999px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.28);
+  opacity:0;
+  pointer-events:none;
+  transform:translateX(-50%) translateY(0.5rem);
+  transition:opacity 0.18s ease, transform 0.18s ease;
+}
+.invite__toast.is-visible {
+  opacity:1;
+  transform:translateX(-50%) translateY(0);
+}
+@media (prefers-reduced-motion:reduce) {
+  .invite__toast { transition:none; }
+  .invite__go:active { transform:none; }
+}
+
 /* 자주 묻는 질문 */
 .faq {
   margin:var(--spacing-l) 0 0;
