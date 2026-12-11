@@ -73,7 +73,7 @@
         "description": "역사 쇼츠 유튜브·네이버 블로그·클립·2026 연말정산 무료 전자책·카드 계산기·삼국시대 미니게임을 한곳에 모은 공식 링크 허브.",
         "isPartOf": { "@id": "https://discover2321-design.github.io/samnammae-hub/#website" },
         "inLanguage": "ko-KR",
-        "dateModified": "2026-12-11",
+        "dateModified": "2026-12-12",
         "primaryImageOfPage": {
           "@type": "ImageObject",
           "url": "https://discover2321-design.github.io/samnammae-hub/images/og.png",
@@ -158,10 +158,10 @@
         <p class="tagline">역사 속 몰랐던 사실, 그리고 ‘만약에, 그날’<br>매일 한 편씩 이야기를 꺼내 드립니다.</p>
 
         <section class="invite" id="invite" aria-labelledby="invite-title">
-          <h2 class="section-title" id="invite-title">🎁 AI 비서 무료 초대권 · 토큰 받기</h2>
-          <p class="invite__lead">제가 직접 쓰는 AI 비서예요. 아래에서 바로 시작하세요.</p>
+          <h2 class="invite__title" id="invite-title">🎁 AI 비서 무료 초대 · 토큰 받기</h2>
+          <p class="invite__lead">제가 매일 쓰는 AI 비서예요. 버튼 한 번으로 시작하세요.</p>
 
-          <div class="invite__list">
+          <div class="invite__grid">
 
             <div class="invite__card">
               <div class="invite__top">
@@ -170,10 +170,10 @@
                   <path fill="none" stroke="#D6A65C" stroke-width="1.7" stroke-linecap="round" d="M12 7.6v12.2M3.6 11.8h16.8"/>
                   <path fill="none" stroke="#D6A65C" stroke-width="1.7" stroke-linecap="round" d="M12 7.4c-.9-2.3-2.5-3.3-4-2.7-1.6.6-1.4 2.5.7 2.7M12 7.4c.9-2.3 2.5-3.3 4-2.7 1.6.6 1.4 2.5-.7 2.7"/>
                 </svg>
-                <span class="invite__name">피클(Pickle)</span>
-                <a class="invite__go" href="https://pickle.com/i/55F33ZM4RQCN" target="_blank" rel="noopener">초대받기</a>
+                <span class="invite__name">피클 <small>Pickle</small></span>
               </div>
-              <p class="invite__desc">AI 비서 · 초대 링크로 들어가면 바로 시작할 수 있어요. 말로 시키면 일을 처리해 줍니다.</p>
+              <p class="invite__desc">말로 시키면 알아서 처리</p>
+              <a class="invite__go" href="https://pickle.com/i/55F33ZM4RQCN" target="_blank" rel="noopener">무료로 시작</a>
             </div>
 
             <div class="invite__card">
@@ -182,19 +182,28 @@
                   <circle cx="12" cy="12" r="8.6" fill="none" stroke="#D6A65C" stroke-width="1.7"/>
                   <path fill="none" stroke="#D6A65C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M7.6 15.4V9.2c0-.8.9-1.2 1.5-.7L12 11.4l2.9-2.9c.6-.5 1.5-.1 1.5.7v6.2"/>
                 </svg>
-                <span class="invite__name">뮤즈(Muse)</span>
-                <a class="invite__go" href="https://muse.ai/join" target="_blank" rel="noopener">가입하기</a>
+                <span class="invite__name">뮤즈 <small>Muse</small></span>
               </div>
-              <p class="invite__desc">AI 에이전트 · 가입 후 48시간 안에 설정에서 아래 코드를 넣으면, 나와 초대한 사람 모두 토큰 10억 개를 받아요.</p>
-              <div class="invite__code">
-                <code class="invite__code-value" id="muse-code">55JZK1</code>
-                <button class="invite__copy" type="button" id="copy-muse-code" data-code="55JZK1">코드 복사</button>
-              </div>
+              <p class="invite__desc">가입 후 <strong>48시간</strong> 내 코드 입력</p>
+              <a class="invite__go" href="https://muse.ai/join" target="_blank" rel="noopener">무료 가입</a>
             </div>
 
           </div>
 
-          <p class="invite__note">※ 초대 혜택은 서비스 사정에 따라 바뀔 수 있습니다. 코드는 가입 후 48시간 안에 설정 화면에서 넣어 주세요.</p>
+          <div class="invite__code">
+            <span class="invite__code-label">뮤즈 초대코드</span>
+            <code class="invite__code-value" id="muse-code">55JZK1</code>
+            <button class="invite__copy" type="button" id="copy-muse-code" data-code="55JZK1">복사</button>
+          </div>
+
+          <details class="invite__more">
+            <summary>혜택·초대 방법 자세히 보기</summary>
+            <ul class="invite__details">
+              <li><strong>피클(Pickle)</strong> — 초대 링크로 들어가면 바로 시작할 수 있어요. 말로 시키면 일을 처리해 주는 AI 비서입니다.</li>
+              <li><strong>뮤즈(Muse)</strong> — 개인 AI 에이전트. 가입 후 48시간 안에 설정 화면에서 초대코드 <strong>55JZK1</strong>을 넣으면, 나와 초대한 사람 모두 토큰 10억 개를 받아요.</li>
+            </ul>
+            <p class="invite__note">※ 초대 혜택은 서비스 사정에 따라 바뀔 수 있습니다. 코드는 가입 후 48시간 안에 넣어 주세요.</p>
+          </details>
         </section>
 
         <div class="invite__toast" id="invite-toast" role="status" aria-live="polite"></div>
@@ -340,7 +349,7 @@
 
         <footer>
           <p>© 2026 삼남매아빠의 이야기창고</p>
-          <p class="tiny">최근 업데이트 2026-12-11</p>
+          <p class="tiny">최근 업데이트 2026-12-12</p>
           <p class="tiny">Link hub built with <a href="https://github.com/sethcottle/littlelink" target="_blank" rel="noopener">LittleLink</a> (MIT)</p>
         </footer>
 
