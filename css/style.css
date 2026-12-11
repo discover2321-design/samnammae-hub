@@ -396,9 +396,12 @@ h1 {
   left:50%;
   bottom:1.5rem;
   z-index:50;
+  width:max-content;
+  max-width:calc(100vw - 2.5rem);
   padding:0.6rem 1rem;
   font-size:0.8125rem;
   font-weight:700;
+  text-align:center;
   color:#fdfaf4;
   background-color:#1c2231;
   border-radius:999px;
